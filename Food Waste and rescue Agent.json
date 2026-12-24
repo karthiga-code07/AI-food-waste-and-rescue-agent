@@ -1,0 +1,4588 @@
+{
+  "name": "Food Waste and rescue Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Food Donation Form",
+        "formDescription": "Submit your surplus food details to help people in need.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Donor Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Organization Type",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Restaurant"
+                  },
+                  {
+                    "option": "Hotel"
+                  },
+                  {
+                    "option": "Hostel"
+                  },
+                  {
+                    "option": "Individual"
+                  },
+                  {
+                    "option": "Catering Service"
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Food Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Food Category",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": " Vegetarian"
+                  },
+                  {
+                    "option": "Non-Vegetarian"
+                  },
+                  {
+                    "option": "Vegan"
+                  },
+                  {
+                    "option": "Bakery"
+                  },
+                  {
+                    "option": "Fruits"
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Quantity Available",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "Unit",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Kg"
+                  },
+                  {
+                    "option": "Packets"
+                  },
+                  {
+                    "option": "Boxes"
+                  },
+                  {
+                    "option": "Litres"
+                  },
+                  {
+                    "option": "Pieces"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Address",
+              "fieldType": "textarea",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Best Before Date",
+              "fieldType": "date",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Contact Number",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": " Preparation Date",
+              "fieldType": "date",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Storage Condition",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": " Refrigerated"
+                  },
+                  {
+                    "option": "Frozen"
+                  },
+                  {
+                    "option": "Room Temperature"
+                  },
+                  {
+                    "option": "Insulated Container"
+                  },
+                  {
+                    "option": " Hot / Kept Warm"
+                  },
+                  {
+                    "option": "Unknown"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        -816,
+        -144
+      ],
+      "id": "a64ef8d1-8258-47f9-a9f7-d47c2fae5447",
+      "name": "On form submission",
+      "webhookId": "6e353e71-a180-4bc3-a89d-e5ae09b35b79"
+    },
+    {
+      "parameters": {
+        "formTitle": "Food Request Form",
+        "formDescription": "Submit this form to request surplus food for your NGO, organization, hostel, shelter, or community. Please provide accurate details about the food required, quantity, delivery address, and contact information. Our system will check for nearby food donations and notify you when a suitable match is found.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Requester Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Organization Name",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": " NGO"
+                  },
+                  {
+                    "option": "Community Kitchen"
+                  },
+                  {
+                    "option": " Individual"
+                  },
+                  {
+                    "option": "Food Bank"
+                  },
+                  {
+                    "option": " Shelter"
+                  },
+                  {
+                    "option": "Hostel"
+                  },
+                  {
+                    "option": " Orphanage"
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Food Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Food Category",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Vegetarian"
+                  },
+                  {
+                    "option": " Non-Vegetarian"
+                  },
+                  {
+                    "option": "Bakery"
+                  },
+                  {
+                    "option": "Fruits"
+                  },
+                  {
+                    "option": " Vegan"
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Quantity Required",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "Units",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Kg"
+                  },
+                  {
+                    "option": "litres"
+                  },
+                  {
+                    "option": "Packets"
+                  },
+                  {
+                    "option": "Boxes"
+                  },
+                  {
+                    "option": "Pieces"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Address",
+              "fieldType": "textarea"
+            },
+            {
+              "fieldLabel": "Required Date",
+              "fieldType": "date",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Contact Number",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        -800,
+        32
+      ],
+      "id": "b1cfb987-03a8-466e-9a26-b4012be9e8f9",
+      "name": "On form submission1",
+      "webhookId": "dbc3a460-e698-45db-9694-7f88b4ac938b"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w",
+          "mode": "list",
+          "cachedResultName": "Food_Waste_Management",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Donations",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Donor_Name": "={{ $json['Donor Name'] }}",
+            "Organization_Type": "={{ $json['Organization Type'] }}",
+            "Food_Name": "={{ $json['Food Name'] }}",
+            "Food_Category": "={{ $json['Food Category'] }}",
+            "Quantity": "={{ $json['Quantity Available'] }}",
+            "Unit": "={{ $json.Unit }}",
+            "Pickup Address": "={{ $json.Address }}",
+            "Best_Before": "={{ $json['Best Before Date'] }}",
+            "Email": "={{ $json.Email }}",
+            "contact": "={{ $json['Contact Number'] }}",
+            "lat": "undefined",
+            "lon": "undefined",
+            "Preparation Date": "={{ $json[' Preparation Date'] }}",
+            "Storage Condition": "={{ $json['Storage Condition'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Donor_Name",
+              "displayName": "Donor_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Organization_Type",
+              "displayName": "Organization_Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Food_Name",
+              "displayName": "Food_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Food_Category",
+              "displayName": "Food_Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Quantity",
+              "displayName": "Quantity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Unit",
+              "displayName": "Unit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Pickup Address",
+              "displayName": "Pickup Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Best_Before",
+              "displayName": "Best_Before",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "contact",
+              "displayName": "contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lat",
+              "displayName": "lat",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lon",
+              "displayName": "lon",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Preparation Date",
+              "displayName": "Preparation Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Storage Condition",
+              "displayName": "Storage Condition",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -640,
+        -144
+      ],
+      "id": "e452d84b-8455-457f-be8f-916b6ead963d",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "gw10KMlW9zSYyAzX",
+          "name": "Google Sheets account 17"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w",
+          "mode": "list",
+          "cachedResultName": "Food_Waste_Management",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1003661633,
+          "mode": "list",
+          "cachedResultName": "Requests",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit#gid=1003661633"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Requester Name": "={{ $json['Requester Name'] }}",
+            "Organization Name": "={{ $json['Organization Name'] }}",
+            "Food Name": "={{ $json['Food Name'] }}",
+            "Food Category": "={{ $json['Food Category'] }}",
+            "Quantity Required": "={{ $json['Quantity Required'] }}",
+            "Unit": "={{ $json.Units }}",
+            "Delivery Address": "={{ $json.Address }}",
+            "Required Date": "={{ $json['Required Date'] }}",
+            "Contact": "={{ $json['Contact Number'] }}",
+            "Email": "={{ $json.Email }}",
+            "lat": "undefined",
+            "lon": "undefined"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Requester Name",
+              "displayName": "Requester Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Organization Name",
+              "displayName": "Organization Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Food Name",
+              "displayName": "Food Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Food Category",
+              "displayName": "Food Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Quantity Required",
+              "displayName": "Quantity Required",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Unit",
+              "displayName": "Unit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Delivery Address",
+              "displayName": "Delivery Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Required Date",
+              "displayName": "Required Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Contact",
+              "displayName": "Contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lat",
+              "displayName": "lat",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lon",
+              "displayName": "lon",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -640,
+        32
+      ],
+      "id": "485f859a-bd9c-4c8e-ada0-0ab12139e5a3",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "4GtZvXnj25Eas3Js",
+          "name": "Google Sheets account 13"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://nominatim.openstreetmap.org/search",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "={{ $json[\"Pickup Address\"] }}"
+            },
+            {
+              "name": "format",
+              "value": "jsonv2"
+            },
+            {
+              "name": "limit",
+              "value": "2"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -464,
+        -144
+      ],
+      "id": "fb8c2a6c-bc9d-4ac4-b6a0-3854960db32c",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "url": "https://nominatim.openstreetmap.org/search",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "={{ $json['Delivery Address'] }}"
+            },
+            {
+              "name": "format",
+              "value": "jsonv2"
+            },
+            {
+              "name": "limit",
+              "value": "1"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -464,
+        32
+      ],
+      "id": "56d285a5-51c5-4410-8517-0477a74bb52e",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w",
+          "mode": "list",
+          "cachedResultName": "Food_Waste_Management",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Donations",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Donor_Name": "={{ $('Append row in sheet').item.json.Donor_Name }}",
+            "lat": "={{ $json.lat }}",
+            "lon": "={{ $json.lon }}"
+          },
+          "matchingColumns": [
+            "Donor_Name"
+          ],
+          "schema": [
+            {
+              "id": "Donor_Name",
+              "displayName": "Donor_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Organization_Type",
+              "displayName": "Organization_Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Food_Name",
+              "displayName": "Food_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Food_Category",
+              "displayName": "Food_Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Quantity",
+              "displayName": "Quantity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Unit",
+              "displayName": "Unit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Pickup Address",
+              "displayName": "Pickup Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Best_Before",
+              "displayName": "Best_Before",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "contact",
+              "displayName": "contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "lat",
+              "displayName": "lat",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lon",
+              "displayName": "lon",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -288,
+        -144
+      ],
+      "id": "db927e08-da81-4881-8819-2829ec82f835",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "camOEd39iftHKq4M",
+          "name": "Google Sheets account 16"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w",
+          "mode": "list",
+          "cachedResultName": "Food_Waste_Management",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1003661633,
+          "mode": "list",
+          "cachedResultName": "Requests",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit#gid=1003661633"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Requester Name": "={{ $('Append row in sheet1').item.json['Requester Name'] }}",
+            "lat": "={{ $json.lat }}",
+            "lon": "={{ $json.lon }}"
+          },
+          "matchingColumns": [
+            "Requester Name"
+          ],
+          "schema": [
+            {
+              "id": "Requester Name",
+              "displayName": "Requester Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Organization Name",
+              "displayName": "Organization Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Food Name",
+              "displayName": "Food Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Food Category",
+              "displayName": "Food Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Quantity Required",
+              "displayName": "Quantity Required",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Unit",
+              "displayName": "Unit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Delivery Address",
+              "displayName": "Delivery Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Required Date",
+              "displayName": "Required Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Contact",
+              "displayName": "Contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "lat",
+              "displayName": "lat",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lon",
+              "displayName": "lon",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -272,
+        32
+      ],
+      "id": "0e079ab7-c3ba-4f4e-baa8-5a90ef574156",
+      "name": "Update row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "bhdFqMvux3HgfnM3",
+          "name": "Google Sheets account 14"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -976,
+        240
+      ],
+      "id": "3f00f12c-6276-46fa-b296-7550d2d11ddf",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w",
+          "mode": "list",
+          "cachedResultName": "Food_Waste_Management",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Donations",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": []
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -736,
+        176
+      ],
+      "id": "0676647a-35e8-41d4-8adb-87d1cc6f10aa",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "G7vPMk2umiRuLp51",
+          "name": "Google Sheets account 18"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w",
+          "mode": "list",
+          "cachedResultName": "Food_Waste_Management",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1003661633,
+          "mode": "list",
+          "cachedResultName": "Requests",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit#gid=1003661633"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -752,
+        336
+      ],
+      "id": "c7f251d5-7492-49f3-bbe6-3275aa7ebdf7",
+      "name": "Get row(s) in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "s9ErzueQOuYCfeqG",
+          "name": "Google Sheets account 19"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        -544,
+        224
+      ],
+      "id": "b46d2651-9682-4f16-b6e8-1642644a1043",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst items = $input.all();\n\nconst donors = items.filter(item =>\n  item.json['Pickup Address']\n);\n\nconst requesters = items.filter(item =>\n  item.json['Delivery Address']\n);\n\nconst results = [];\n\nfunction distance(lat1, lon1, lat2, lon2) {\n  const R = 6371;\n  const dLat = (lat2 - lat1) * Math.PI / 180;\n  const dLon = (lon2 - lon1) * Math.PI / 180;\n\n  const a =\n    Math.sin(dLat / 2) ** 2 +\n    Math.cos(lat1 * Math.PI / 180) *\n    Math.cos(lat2 * Math.PI / 180) *\n    Math.sin(dLon / 2) ** 2;\n\n  return 2 * R * Math.atan2(\n    Math.sqrt(a),\n    Math.sqrt(1 - a)\n  );\n}\n\nfor (const donor of donors) {\n  for (const requester of requesters) {\n    const d = donor.json;\n    const r = requester.json;\n\n    const km = distance(\n      Number(d.lat),\n      Number(d.lon),\n      Number(r.lat),\n      Number(r.lon)\n    );\n\n    results.push({\n      json: {\n        // Donor details\n        donor_name: d.Donor_Name,\n        donor_food: d.Food_Name,\n        donor_category: d.Food_Category,\n        donor_quantity: d.Quantity,\n        donor_unit: d.Unit,\n        donor_expiry: d.Best_Before,\n        donor_preparation_date: d['Preparation Date'],\n        donor_storage_condition: d['Storage Condition'],\n        donor_address: d['Pickup Address'],\n        donor_email: d.Email,\n\n        // Requester details\n        requester_name: r['Requester Name'],\n        requester_email: r.Email,\n        requester_food: r['Food Name'],\n        requester_category: r['Food Category'],\n        requester_quantity: r['Quantity Required'],\n        requester_unit: r.Unit,\n        requester_address: r['Delivery Address'],\n\n        // Distance details\n        distance_km: Number(km.toFixed(2)),\n        within_5km: km <= 5\n      }\n    });\n  }\n}\n\nreturn results;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -352,
+        224
+      ],
+      "id": "84fb71b3-ee78-402b-ab6c-9582a7ef5245",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "dc024681-8cc1-4685-a155-b0eb475fdc63",
+              "leftValue": "={{ $json.distance_km }}",
+              "rightValue": 5,
+              "operator": {
+                "type": "number",
+                "operation": "lte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -176,
+        224
+      ],
+      "id": "0a93c956-aaa5-4916-8606-29ccfd6f305f",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an Intelligent Food Waste Rescue Matching Agent.\n\nEvaluate the donor and requester details provided below. Do not ask the user to provide details again.\n\n### DONOR DETAILS\nDonor Name: {{ $json.donor_name }}\nFood Name: {{ $json.donor_food }}\nFood Category:{{ $json.donor_category }}\nAvailable Quantity: {{ $json.donor_quantity }}\nUnit: {{ $json.donor_unit }}\nExpiry Date: {{ $json.donor_expiry }}\nPreparation Date: {{ $json.donor_preparation_date }}\nStorage Condition: {{ $json.donor_storage_condition }}\nPickup Address: {{ $json.donor_address }}\n\n### REQUESTER DETAILS\nRequester Name: {{ $json.requester_name }}\nRequested Food: {{ $json.requester_food }}\nFood Category: {{ $json.requester_category }}\nRequired Quantity: {{ $json.requester_quantity }}\nUnit: {{ $json.requester_unit }}\nDelivery Address: {{ $json.requester_address }}\n\n### DISTANCE\nDistance: {{ $json.distance_km }} km\n\n### MATCHING RULES\n\n1. Storage condition and food safety are top priorities. Uncertain safety must result in Needs Review.\n2. Food must not be expired.\n3. Check preparation date and freshness. Unclear information means Needs Review.\n4. Distance must be within 5 km.\n5. Available quantity must be sufficient, with compatible units.\n6. Consider food category and strict dietary requirements.\n7. Exact food-name matching is not mandatory.\n\n### DECISION\n\nSuitable: All mandatory conditions pass.\n\nNot Suitable: A mandatory condition clearly fails.\n\nNeeds Review: Food safety information is missing or uncertain.\n\n### OUTPUT FORMAT\n\nReturn the following fields:\n\nStatus:\nStorage Check:\nExpiry Check:\nPreparation Date Check:\nDistance Check:\nQuantity Check:\nCategory Check:\nFood Name Check:\nReason:\nRecommendation:\n\nEvaluate the supplied records immediately. Never ask for donor or requester details again.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -32,
+        128
+      ],
+      "id": "7ad85d53-c70c-48a2-b4b0-82d7fdaafda7",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        192,
+        480
+      ],
+      "id": "133675bc-f497-4731-84e9-b128522ed98b",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "xpm7NJCm6BW6X49g",
+          "name": "Google Gemini(PaLM) Api account 8"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.requester_email }}",
+        "subject": "Food Donation Match Not Found",
+        "message": "=<h2>Food Donation Match Update</h2>\n<p>Hello {{ $json.requester_name }},</p>\n<p>We are sorry, but we couldn't find a suitable food donation for your request because the available donor is located beyond our maximum matching distance of 5 km.</p>\n<p><b>Food category:</b>{{ $json.requester_category }}</p>\n<p><b>Requested Food:</b>{{ $json.requester_food}}  </p>\n<p><b>Required quantity:</b>{{ $('Get row(s) in sheet').item.json.Quantity}}\n{{$('Get row(s) in sheet').item.json}}</p>\n<p><b>Delievery address</b>:{{ $json.requester_address }}</p>\n<p><b>Maximum Matching Distance:</b> 5 km</p>\n<p>We will continue looking for nearby food donations and notify you when a suitable match becomes available.</p>\n<p>Thank you for using Food Waste Rescue System!</p>\n\n<p>Best regards,<br>Food Waste Rescue Team</p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -16,
+        400
+      ],
+      "id": "591bf839-3a27-4fb1-9b45-a6ec5aae8a57",
+      "name": "Send a message",
+      "webhookId": "66aa28e0-f239-4929-a0c7-ed06157de38e",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "19rikQXGu24yNbfv",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.output.split('\\n')[0].trim() }}",
+                    "rightValue": "Status: Suitable",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "2bde6dec-fa1b-49ec-b18d-829a20379f2d"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "527104e1-960b-4174-be20-56f2b314046e",
+                    "leftValue": "={{ $json.output.split('\\n')[0].trim() }}",
+                    "rightValue": "Status: Not Suitable",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "b94a01e9-d185-4b05-b3bf-163ce03309f8",
+                    "leftValue": "={{ $json.output.split('\\n')[0].trim() }}",
+                    "rightValue": "Status: Needs Review",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        256,
+        112
+      ],
+      "id": "ff935578-36d4-4ec1-a8b1-56725b11e3ca",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w",
+          "mode": "list",
+          "cachedResultName": "Food_Waste_Management",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Donations",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Donor_Name": "={{ $('If').item.json.donor_name }}",
+            "Status": "={{ \"Matched\" }}"
+          },
+          "matchingColumns": [
+            "Donor_Name"
+          ],
+          "schema": [
+            {
+              "id": "Donor_Name",
+              "displayName": "Donor_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Organization_Type",
+              "displayName": "Organization_Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Food_Name",
+              "displayName": "Food_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Food_Category",
+              "displayName": "Food_Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Quantity",
+              "displayName": "Quantity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Unit",
+              "displayName": "Unit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Pickup Address",
+              "displayName": "Pickup Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Best_Before",
+              "displayName": "Best_Before",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "contact",
+              "displayName": "contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "lat",
+              "displayName": "lat",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "lon",
+              "displayName": "lon",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Preparation Date",
+              "displayName": "Preparation Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Storage Condition",
+              "displayName": "Storage Condition",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        464,
+        -64
+      ],
+      "id": "ae38da71-d891-467e-8e0d-5fc273c384cb",
+      "name": "Update row in sheet2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Q91rBmCTg6DKVWMb",
+          "name": "Google Sheets account 20"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w",
+          "mode": "list",
+          "cachedResultName": "Food_Waste_Management",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1003661633,
+          "mode": "list",
+          "cachedResultName": "Requests",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit#gid=1003661633"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Status": "={{ \"Matched\" }}",
+            "Requester Name": "={{ $('If').item.json.requester_name }}"
+          },
+          "matchingColumns": [
+            "Requester Name"
+          ],
+          "schema": [
+            {
+              "id": "Requester Name",
+              "displayName": "Requester Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Organization Name",
+              "displayName": "Organization Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Food Name",
+              "displayName": "Food Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Food Category",
+              "displayName": "Food Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Quantity Required",
+              "displayName": "Quantity Required",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Unit",
+              "displayName": "Unit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Delivery Address",
+              "displayName": "Delivery Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Required Date",
+              "displayName": "Required Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Contact",
+              "displayName": "Contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "lat",
+              "displayName": "lat",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "lon",
+              "displayName": "lon",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        480,
+        80
+      ],
+      "id": "0135544c-3cf7-4ee8-83c0-5ec106bc9aff",
+      "name": "Update row in sheet3",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "7OxQEYlsgpzwxk6Y",
+          "name": "Google Sheets account 21"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Code in JavaScript').item.json.donor_email }}",
+        "subject": "Food Donation Successfully Matched – Thank You!",
+        "message": "=<div style=\"font-family: Arial, sans-serif; padding: 20px; color: #333;\">\n\n  <h2 style=\"color: #198754;\">Food Donation Matched Successfully!</h2>\n\n  <p>Dear {{ $('If').item.json.donor_name }},</p>\n\n  <p>\n    Thank you for supporting our Food Waste and Rescue initiative!\n    Your food donation has been successfully matched with a requester.\n  </p>\n\n  <h3>Donation Details</h3>\n\n  <table style=\"border-collapse: collapse; width: 100%;\">\n    <tr>\n      <td style=\"padding: 8px; border: 1px solid #ddd;\"><b>Food Name</b></td>\n      <td style=\"padding: 8px; border: 1px solid #ddd;\">\n        {{ $('If').item.json.donor_food }}\n      </td>\n    </tr>\n\n    <tr>\n      <td style=\"padding: 8px; border: 1px solid #ddd;\"><b>Quantity</b></td>\n      <td style=\"padding: 8px; border: 1px solid #ddd;\">\n        {{ $('If').item.json.donor_quantity }} {{ $('If').item.json.donor_unit }}\n      </td>\n    </tr>\n\n    <tr>\n      <td style=\"padding: 8px; border: 1px solid #ddd;\"><b>Requester</b></td>\n      <td style=\"padding: 8px; border: 1px solid #ddd;\">\n        {{ $('If').item.json.requester_name }}\n      </td>\n    </tr>\n\n    <tr>\n      <td style=\"padding: 8px; border: 1px solid #ddd;\"><b>Delivery Address</b></td>\n      <td style=\"padding: 8px; border: 1px solid #ddd;\">\n        {{ $('If').item.json.requester_address }}\n      </td>\n    </tr>\n  </table>\n\n  <p>\n    Please coordinate the pickup and handover details with the requester.\n    Ensure appropriate food safety checks before handover.\n  </p>\n```html\n<p style=\"margin-top: 20px;\">\n  Please submit your pickup details using the form below:\n</p>\n\n<div style=\"text-align: center; margin: 25px 0;\">\n  <a href=\"https://agentic-agent.app.n8n.cloud/form-test/b87b4d15-20c7-407d-8cd7-13453fbd0116\"\n     style=\"background-color: #198754; color: white; padding: 12px 24px;\n     text-decoration: none; border-radius: 5px; font-weight: bold;\">\n     Submit Pickup Details\n  </a>\n</div>\n```\n  <p>\n    Thank you for helping reduce food waste and support the community!\n  </p>\n\n  <p style=\"color: #198754;\">\n    <b>Food Waste and Rescue Team</b>\n  </p>\n\n</div>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        688,
+        -64
+      ],
+      "id": "77c7e421-9467-4a70-96be-c0fbc799762f",
+      "name": "Send a message1",
+      "webhookId": "5c39b8db-4fff-45bf-97df-0fc6c4498f27",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "SNuoMq6KegJw0sFQ",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('If').item.json.requester_email }}",
+        "subject": "Your Food Request Has Been Matched Successfully!",
+        "message": "=```html <div style=\"font-family: Arial, sans-serif; padding: 20px; color: #333;\">    <h2 style=\"color: #198754;\">Your Food Request Has Been Matched!</h2>    <p>Dear {{ $('If').item.json.requester_name }},</p>    <p>     Good news! Your food request has been successfully matched     with a food donor through our Food Waste and Rescue initiative.   </p>    <h3>Food Match Details</h3>    <table style=\"border-collapse: collapse; width: 100%;\">     <tr>       <td style=\"padding: 8px; border: 1px solid #ddd;\"><b>Food Name</b></td>       <td style=\"padding: 8px; border: 1px solid #ddd;\">         {{ $('If').item.json.donor_food }}       </td>     </tr>      <tr>       <td style=\"padding: 8px; border: 1px solid #ddd;\"><b>Quantity</b></td>       <td style=\"padding: 8px; border: 1px solid #ddd;\">         {{ $('If').item.json.donor_quantity }} {{ $('If').item.json.donor_unit }}       </td>     </tr>      <tr>       <td style=\"padding: 8px; border: 1px solid #ddd;\"><b>Donor Name</b></td>       <td style=\"padding: 8px; border: 1px solid #ddd;\">         {{ $('If').item.json.donor_name }}       </td>     </tr>      <tr>       <td style=\"padding: 8px; border: 1px solid #ddd;\"><b>Pickup Address</b></td>       <td style=\"padding: 8px; border: 1px solid #ddd;\">         {{ $('If').item.json.donor_address }}       </td>     </tr>      <tr>       <td style=\"padding: 8px; border: 1px solid #ddd;\"><b>Your Delivery Address</b></td>       <td style=\"padding: 8px; border: 1px solid #ddd;\">         {{ $('If').item.json.requester_address }}       </td>     </tr>   </table>    <p>     Please coordinate with the donor to confirm the pickup     and handover arrangements.   </p>    <p>     Thank you for being part of our initiative to reduce food waste     and support the community!   </p>    <p style=\"color: #198754;\">     <b>Food Waste and Rescue Team</b>   </p>  </div> ```",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        704,
+        80
+      ],
+      "id": "38fc9e85-ba13-4da7-861c-812930809ae4",
+      "name": "Send a message2",
+      "webhookId": "4acdfc3d-2314-48ef-a3de-53cb751bed9e",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "98fN2mu5JhbkbGFs",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w",
+          "mode": "list",
+          "cachedResultName": "Food_Waste_Management",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Donations",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Donor_Name": "={{ $('If').item.json.donor_name }}",
+            "Status": "={{ \"Not Suitable\" }}"
+          },
+          "matchingColumns": [
+            "Donor_Name"
+          ],
+          "schema": [
+            {
+              "id": "Donor_Name",
+              "displayName": "Donor_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Organization_Type",
+              "displayName": "Organization_Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Food_Name",
+              "displayName": "Food_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Food_Category",
+              "displayName": "Food_Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Quantity",
+              "displayName": "Quantity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Unit",
+              "displayName": "Unit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Pickup Address",
+              "displayName": "Pickup Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Best_Before",
+              "displayName": "Best_Before",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "contact",
+              "displayName": "contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "lat",
+              "displayName": "lat",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "lon",
+              "displayName": "lon",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Preparation Date",
+              "displayName": "Preparation Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Storage Condition",
+              "displayName": "Storage Condition",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        496,
+        224
+      ],
+      "id": "5b02aedf-6fc2-43af-88f4-0088f100270d",
+      "name": "Update row in sheet4",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "HYFBcizOQz56tyQm",
+          "name": "Google Sheets account 22"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "=karthiga2007klp@gmail.com",
+        "subject": "Food Donation Update – Match Unsuccessful",
+        "message": "=```html\n<div style=\"font-family: Arial, sans-serif; padding: 20px; color: #333;\">\n\n  <h2 style=\"color: #dc3545;\">Food Donation Match Update</h2>\n\n  <p>Dear {{ $('Get row(s) in sheet').item.json.Donor_Name }},</p>\n\n  <p>\n    Thank you for your willingness to donate food through our\n    Food Waste and Rescue initiative.\n  </p>\n\n  <p>\n    Unfortunately, your current food donation could not be matched\n    with the available requester because one or more matching\n    requirements were not satisfied.\n  </p>\n\n  <h3>Donation Details</h3>\n\n  <p><b>Food Name:</b> {{ $('Get row(s) in sheet').item.json.Food_Name }}</p>\n\n  <p><b>Quantity:</b> {{ $('Get row(s) in sheet').item.json.Quantity }} {{ $('Get row(s) in sheet').item.json.Unit }}</p>\n\n  <p><b>Pickup Address:</b> {{ $('Get row(s) in sheet').item.json['Pickup Address'] }}</p>\n\n  <p>\n    Thank you for supporting our mission to reduce food waste.\n    We appreciate your contribution and encourage you to participate\n    in future donation opportunities.\n  </p>\n\n  <p style=\"color: #198754;\">\n    <b>Food Waste and Rescue Team</b>\n  </p>\n\n</div>\n```",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        720,
+        240
+      ],
+      "id": "09282607-b620-4e92-904d-d152ccb31bf5",
+      "name": "Send a message3",
+      "webhookId": "741861a0-4e33-4d8c-9f88-c428b50ec90c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "98fN2mu5JhbkbGFs",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w",
+          "mode": "list",
+          "cachedResultName": "Food_Waste_Management",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1003661633,
+          "mode": "list",
+          "cachedResultName": "Requests",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit#gid=1003661633"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Requester Name": "={{ $('If').item.json.requester_name }}",
+            "Status": "{{ \"Not Suitable\" }}"
+          },
+          "matchingColumns": [
+            "Requester Name"
+          ],
+          "schema": [
+            {
+              "id": "Requester Name",
+              "displayName": "Requester Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Organization Name",
+              "displayName": "Organization Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Food Name",
+              "displayName": "Food Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Food Category",
+              "displayName": "Food Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Quantity Required",
+              "displayName": "Quantity Required",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Unit",
+              "displayName": "Unit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Delivery Address",
+              "displayName": "Delivery Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Required Date",
+              "displayName": "Required Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Contact",
+              "displayName": "Contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "lat",
+              "displayName": "lat",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "lon",
+              "displayName": "lon",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        592,
+        480
+      ],
+      "id": "3c671725-51e3-4002-a684-6136157959e7",
+      "name": "Update row in sheet5",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "HYFBcizOQz56tyQm",
+          "name": "Google Sheets account 22"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "=karthiga2007klp@gmail.com",
+        "subject": "Food Request Update – Unable to Find a Suitable Match",
+        "message": "=```html\n<div style=\"font-family: Arial, sans-serif; padding: 20px; color: #333;\">\n\n  <h2 style=\"color: #dc3545;\">Food Request Match Update</h2>\n\n  <p>Dear {{ $('Get rows(s) in sheet1').item.json['Requester Name'] }},</p>\n\n  <p>\n    Thank you for submitting your food request through our\n    Food Waste and Rescue initiative.\n  </p>\n\n  <p>\n    Unfortunately, we could not find a suitable food donation\n    match for your request at this time because one or more\n    matching requirements were not satisfied.\n  </p>\n<p>\n    We appreciate your patience and encourage you to submit\n    future requests through our platform.\n  </p>\n\n  <p>\n    Thank you for being part of our mission to reduce food waste\n    and support the community.\n  </p>\n\n  <p style=\"color: #198754;\">\n    <b>Food Waste and Rescue Team</b>\n  </p>\n\n</div>\n```",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        768,
+        480
+      ],
+      "id": "90742110-ca6f-4152-9410-9cf767f4e90b",
+      "name": "Send a message4",
+      "webhookId": "4a0a17cc-8adc-46d3-988d-b3523dbe2533",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "98fN2mu5JhbkbGFs",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w",
+          "mode": "list",
+          "cachedResultName": "Food_Waste_Management",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Donations",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Status": "={{ \"Needs Review\" }}",
+            "Donor_Name": "={{ $('If').item.json.donor_name }}"
+          },
+          "matchingColumns": [
+            "Donor_Name"
+          ],
+          "schema": [
+            {
+              "id": "Donor_Name",
+              "displayName": "Donor_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Organization_Type",
+              "displayName": "Organization_Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Food_Name",
+              "displayName": "Food_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Food_Category",
+              "displayName": "Food_Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Quantity",
+              "displayName": "Quantity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Unit",
+              "displayName": "Unit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Pickup Address",
+              "displayName": "Pickup Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Best_Before",
+              "displayName": "Best_Before",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "contact",
+              "displayName": "contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "lat",
+              "displayName": "lat",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "lon",
+              "displayName": "lon",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Preparation Date",
+              "displayName": "Preparation Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Storage Condition",
+              "displayName": "Storage Condition",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        512,
+        880
+      ],
+      "id": "31c41332-19c4-4d45-94dc-a8f2847c17b9",
+      "name": "Update row in sheet6",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "HYFBcizOQz56tyQm",
+          "name": "Google Sheets account 22"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('If').item.json.donor_email }}",
+        "subject": " Food Donation – Additional Safety Verification Required",
+        "message": "=```html <div style=\"font-family: Arial, sans-serif; padding: 20px; color: #333;\">    <h2 style=\"color: #d97706;\">Food Safety Verification Required</h2>    <p>Dear {{ $('Switch').item.json.donor_name }},</p>    <p>     Thank you for registering your food donation with our     Food Waste and Rescue initiative.   </p>    <p>     Your donation requires additional food safety verification     before it can be approved for matching.   </p>    <h3>Donation Details</h3>    <p><b>Food Name:</b> {{ $('Switch').item.json.donor_food }}</p>   <p><b>Quantity:</b> {{ $('Switch').item.json.donor_quantity }} {{ $('Switch').item.json.donor_unit }}</p>   <p><b>Storage Condition:</b> {{ $('Switch').item.json.donor_storage_condition }}</p>   <p><b>Preparation Date:</b> {{ $('Switch').item.json.donor_preparation_date }}</p>    <p>     Please confirm the food preparation time, storage duration,     and handling conditions so our team can complete the verification.   </p>    <p>     Please do not hand over the food until verification is completed.   </p>    <p><b>Food Waste and Rescue Team</b></p>  </div> ```",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        752,
+        912
+      ],
+      "id": "f2b31e63-d84d-4487-80d9-6910f104102c",
+      "name": "Send a message5",
+      "webhookId": "09b1b993-c264-4675-ac95-a9f536de146d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "98fN2mu5JhbkbGFs",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w",
+          "mode": "list",
+          "cachedResultName": "Food_Waste_Management",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1003661633,
+          "mode": "list",
+          "cachedResultName": "Requests",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit#gid=1003661633"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Requester Name": "={{ $('If').item.json.requester_name }}",
+            "Status": "={{ \"Needs Review\" }}"
+          },
+          "matchingColumns": [
+            "Requester Name"
+          ],
+          "schema": [
+            {
+              "id": "Requester Name",
+              "displayName": "Requester Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Organization Name",
+              "displayName": "Organization Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Food Name",
+              "displayName": "Food Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Food Category",
+              "displayName": "Food Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Quantity Required",
+              "displayName": "Quantity Required",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Unit",
+              "displayName": "Unit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Delivery Address",
+              "displayName": "Delivery Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Required Date",
+              "displayName": "Required Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Contact",
+              "displayName": "Contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "lat",
+              "displayName": "lat",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "lon",
+              "displayName": "lon",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        544,
+        688
+      ],
+      "id": "e7895365-b50a-4909-8324-ecf808b1966b",
+      "name": "Update row in sheet7",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "HYFBcizOQz56tyQm",
+          "name": "Google Sheets account 22"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('If').item.json.requester_email }}",
+        "subject": "Food Request Update – Verification in Progress",
+        "message": "=```html <div style=\"font-family: Arial, sans-serif; padding: 20px; color: #333;\">    <h2 style=\"color: #d97706;\">Your Food Request Is Under Review</h2>    <p>Dear {{ $('Switch').item.json.requester_name }},</p>    <p>     Thank you for submitting your food request through our     Food Waste and Rescue initiative.   </p>    <p>     We have identified a potential donor for your request.     However, additional food safety verification is required     before the donation can be confirmed.   </p>    <h3>Your Request Details</h3>    <table style=\"border-collapse: collapse; width: 100%;\">     <tr>       <td style=\"padding: 8px; border: 1px solid #ddd;\"><b>Food Name</b></td>       <td style=\"padding: 8px; border: 1px solid #ddd;\">         {{ $('Switch').item.json.requester_food }}       </td>     </tr>     <tr>       <td style=\"padding: 8px; border: 1px solid #ddd;\"><b>Quantity Required</b></td>       <td style=\"padding: 8px; border: 1px solid #ddd;\">         {{ $('Switch').item.json.requester_quantity }} {{ $('Switch').item.json.requester_unit }}       </td>     </tr>     <tr>       <td style=\"padding: 8px; border: 1px solid #ddd;\"><b>Delivery Address</b></td>       <td style=\"padding: 8px; border: 1px solid #ddd;\">         {{ $('Switch').item.json.requester_address }}       </td>     </tr>   </table>    <p>     Our team is reviewing the donor's food preparation,     storage and safety information.   </p>    <p>     We will notify you once the verification process is complete.     Please wait for confirmation before arranging collection.   </p>    <p>     Thank you for your patience and understanding.   </p>    <p style=\"color: #198754;\">     <b>Food Waste and Rescue Team</b>   </p>  </div> ```",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        752,
+        704
+      ],
+      "id": "9f7b8af0-a54d-4d1f-974d-38cd67eff01e",
+      "name": "Send a message6",
+      "webhookId": "3678accc-8d5e-46a7-ab55-e482731098ac",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "98fN2mu5JhbkbGFs",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "formTitle": "Donor Pickup Confirmation",
+        "formDescription": "Please confirm the food pickup details..",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Donor Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Pickup Date",
+              "fieldType": "date",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Pickup Time",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Food Ready for Pickup?",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "yes"
+                  },
+                  {
+                    "option": "no"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Pickup Notes",
+              "fieldType": "textarea",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Donor email",
+              "fieldType": "email",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        -1680,
+        720
+      ],
+      "id": "a97f6aee-da2b-44ed-baa6-9d8cb318d741",
+      "name": "On form submission2",
+      "webhookId": "b87b4d15-20c7-407d-8cd7-13453fbd0116"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w",
+          "mode": "list",
+          "cachedResultName": "Food_Waste_Management",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Donations",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email": "karthigaklp2007@gmail.com",
+            "Pickup Status": "={{ $json['Food Ready for Pickup?'] }}",
+            "Pickup Date": "={{ $json['Pickup Date'] }}",
+            "Pickup Time": "={{ $json['Pickup Time'] }}",
+            "Pickup Notes": "={{ $json['Pickup Notes'] }}"
+          },
+          "matchingColumns": [
+            "Email"
+          ],
+          "schema": [
+            {
+              "id": "Donor_Name",
+              "displayName": "Donor_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Organization_Type",
+              "displayName": "Organization_Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Food_Name",
+              "displayName": "Food_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Food_Category",
+              "displayName": "Food_Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Quantity",
+              "displayName": "Quantity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Unit",
+              "displayName": "Unit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Pickup Address",
+              "displayName": "Pickup Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Best_Before",
+              "displayName": "Best_Before",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "contact",
+              "displayName": "contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "lat",
+              "displayName": "lat",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "lon",
+              "displayName": "lon",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Preparation Date",
+              "displayName": "Preparation Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Storage Condition",
+              "displayName": "Storage Condition",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Pickup Status",
+              "displayName": "Pickup Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Pickup Date",
+              "displayName": "Pickup Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Pickup Time",
+              "displayName": "Pickup Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Pickup Notes",
+              "displayName": "Pickup Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Match_ID",
+              "displayName": "Match_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1440,
+        720
+      ],
+      "id": "dca995f8-d821-4a70-b366-6f90f3524529",
+      "name": "Update row in sheet8",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Ozmig4Hpwdx36d0N",
+          "name": "Google Sheets account 25"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "formTitle": "Food Delivery Confirmation",
+        "formDescription": "Please complete this form after receiving the donated food.\n\nProvide your delivery confirmation, received date, quantity and any additional notes.\n\nYour response will help us track successful food deliveries and ensure transparency in our food rescue process.\n\nThank you for supporting the Food Waste and Rescue initiative!",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Requester Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Delivery Received?",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "yes"
+                  },
+                  {
+                    "option": "no"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Delivery Date",
+              "fieldType": "date",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Quantity Received",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Delivery Notes",
+              "fieldType": "textarea",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Requestor email",
+              "fieldType": "email",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        -1680,
+        976
+      ],
+      "id": "8cac0d12-1815-4d68-b8b5-878b5a124ceb",
+      "name": "On form submission3",
+      "webhookId": "e6b1dcd0-312e-4f34-a42e-e2374709473d"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w",
+          "mode": "list",
+          "cachedResultName": "Food_Waste_Management",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1003661633,
+          "mode": "list",
+          "cachedResultName": "Requests",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit#gid=1003661633"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email": "={{ $json['Requestor email'] }}",
+            "Delivery_Status": "={{ $json['Delivery Received?'] }}",
+            "Delivery_Date": "={{ $json['Delivery Date'] }}",
+            "Delivery_Notes": "={{ $json['Delivery Notes'] }}"
+          },
+          "matchingColumns": [
+            "Email"
+          ],
+          "schema": [
+            {
+              "id": "Requester Name",
+              "displayName": "Requester Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Organization Name",
+              "displayName": "Organization Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Food Name",
+              "displayName": "Food Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Food Category",
+              "displayName": "Food Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Quantity Required",
+              "displayName": "Quantity Required",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Unit",
+              "displayName": "Unit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Delivery Address",
+              "displayName": "Delivery Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Required Date",
+              "displayName": "Required Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Contact",
+              "displayName": "Contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "lat",
+              "displayName": "lat",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "lon",
+              "displayName": "lon",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Match_ID",
+              "displayName": "Match_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Delivery_Status",
+              "displayName": "Delivery_Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Delivery_Date",
+              "displayName": "Delivery_Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Delivery_Notes",
+              "displayName": "Delivery_Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1296,
+        960
+      ],
+      "id": "5b945ed4-9778-4a49-9b67-e29bde70f057",
+      "name": "Update row in sheet9",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "xwIsthRKlVCvKvuV",
+          "name": "Google Sheets account 26"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "b46b7b88-e88e-41c0-a547-e72984072cc8",
+              "leftValue": "={{ $json[\"Pickup Status\"] }}",
+              "rightValue": "yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -1200,
+        720
+      ],
+      "id": "194daca5-10e8-4471-a279-1947b174dd5d",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('On form submission2').item.json['Donor email'] }}",
+        "subject": "Food Pickup Confirmation – Ready for Collection.",
+        "message": "=\n<div style=\"font-family: Arial, sans-serif; background-color: #f4f7f6; padding: 25px; color: #333;\">\n\n  <div style=\"max-width: 600px; margin: auto; background-color: #ffffff; padding: 25px; border-radius: 10px;\">\n\n    <h2 style=\"color: #219653;\">\n      Food Pickup Confirmation\n    </h2>\n\n    <p>\n      Hello {{ $('On form submission2').item.json['Donor Name'] }},\n    </p>\n\n    <p>\n      Thank you for confirming the food pickup arrangements.\n      Your food is ready for pickup.\n    </p>\n\n    <h3 style=\"color: #219653;\">Pickup Details</h3>\n\n    <div style=\"background-color: #f0f9f3; padding: 15px; border-radius: 8px;\">\n\n      <p>\n        <b>Pickup Date:</b><br>\n        {{ $('On form submission2').item.json['Pickup Date'] }}\n      </p>\n\n      <p>\n        <b>Pickup Time:</b><br>\n        {{ $('On form submission2').item.json['Pickup Time'] }}\n      </p>\n\n      <p>\n        <b>Food Ready Status:</b><br>\n        {{ $('On form submission2').item.json['Food Ready for Pickup?'] }}\n      </p>\n\n      <p>\n        <b>Pickup Notes:</b><br>\n        {{ $('On form submission2').item.json['Pickup Notes'] }}\n      </p>\n\n    </div>\n\n    <p>\n      Please keep the donated food ready at the\n      confirmed pickup location.\n    </p>\n\n    <p>\n      Thank you for helping reduce food waste!\n    </p>\n\n    <p>\n      Best Regards,<br>\n      <b>Food Waste and Rescue Agent</b>\n    </p>\n\n  </div>\n</div>\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -288,
+        736
+      ],
+      "id": "6f97f861-481c-4128-871a-4ae6a2887b94",
+      "name": "Send a message7",
+      "webhookId": "b3a84b89-09cd-42ab-91d0-d6d9fbc75695",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "98fN2mu5JhbkbGFs",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "31d2b5bb-e84a-4a5d-bf92-5f7ee0b76a83",
+              "leftValue": "={{ $json.Delivery_Status }}",
+              "rightValue": "yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -896,
+        1024
+      ],
+      "id": "fdc20661-0bd5-4584-8f9d-6ad0198b37a5",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w",
+          "mode": "list",
+          "cachedResultName": "Food_Waste_Management",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1003661633,
+          "mode": "list",
+          "cachedResultName": "Requests",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit#gid=1003661633"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email": "={{ $json.Email }}",
+            "Delivery_Status": "food received"
+          },
+          "matchingColumns": [
+            "Email"
+          ],
+          "schema": [
+            {
+              "id": "Requester Name",
+              "displayName": "Requester Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Organization Name",
+              "displayName": "Organization Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Food Name",
+              "displayName": "Food Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Food Category",
+              "displayName": "Food Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Quantity Required",
+              "displayName": "Quantity Required",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Unit",
+              "displayName": "Unit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Delivery Address",
+              "displayName": "Delivery Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Required Date",
+              "displayName": "Required Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Contact",
+              "displayName": "Contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "lat",
+              "displayName": "lat",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "lon",
+              "displayName": "lon",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Match_ID",
+              "displayName": "Match_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Delivery_Status",
+              "displayName": "Delivery_Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Delivery_Date",
+              "displayName": "Delivery_Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Delivery_Notes",
+              "displayName": "Delivery_Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -416,
+        912
+      ],
+      "id": "9c96316b-6beb-45c7-b4c4-047b0fea256b",
+      "name": "Update row in sheet11",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "tOHe5FdT0CeM4vHy",
+          "name": "Google Sheets account 28"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w",
+          "mode": "list",
+          "cachedResultName": "Food_Waste_Management",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Donations",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Pickup Status": "Not Ready",
+            "Email": "={{ $('Update row in sheet8').item.json.Email }}"
+          },
+          "matchingColumns": [
+            "Email"
+          ],
+          "schema": [
+            {
+              "id": "Donor_Name",
+              "displayName": "Donor_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Organization_Type",
+              "displayName": "Organization_Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Food_Name",
+              "displayName": "Food_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Food_Category",
+              "displayName": "Food_Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Quantity",
+              "displayName": "Quantity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Unit",
+              "displayName": "Unit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Pickup Address",
+              "displayName": "Pickup Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Best_Before",
+              "displayName": "Best_Before",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "contact",
+              "displayName": "contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "lat",
+              "displayName": "lat",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "lon",
+              "displayName": "lon",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Preparation Date",
+              "displayName": "Preparation Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Storage Condition",
+              "displayName": "Storage Condition",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Pickup Status",
+              "displayName": "Pickup Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Pickup Date",
+              "displayName": "Pickup Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Pickup Time",
+              "displayName": "Pickup Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Pickup Notes",
+              "displayName": "Pickup Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Match_ID",
+              "displayName": "Match_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -880,
+        800
+      ],
+      "id": "3b5c9312-f91e-486e-958b-a41dbd7c1f78",
+      "name": "Update row in sheet10",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "tOHe5FdT0CeM4vHy",
+          "name": "Google Sheets account 28"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w",
+          "mode": "list",
+          "cachedResultName": "Food_Waste_Management",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1003661633,
+          "mode": "list",
+          "cachedResultName": "Requests",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit#gid=1003661633"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -544,
+        656
+      ],
+      "id": "7a9492d7-cf7c-4434-b518-ab7b69e00cf9",
+      "name": "Get row(s) in sheet2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "tOHe5FdT0CeM4vHy",
+          "name": "Google Sheets account 28"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "Good News! Your Requested Food Is Ready for Pickup",
+        "message": "=\n<div style=\"font-family: Arial, sans-serif; background-color: #f4f7f6; padding: 25px; color: #333;\">\n\n  <div style=\"max-width: 600px; margin: auto; background-color: #ffffff; padding: 25px; border-radius: 10px;\">\n\n    <h2 style=\"color: #219653;\">\n      Your Requested Food Is Ready!\n    </h2>\n\n    <p>\n      Hello {{ $json[\"Requester Name\"] }},\n    </p>\n\n    <p>\n      Good news! Your food request has been successfully\n      matched with a donor. The donated food is now ready\n      for pickup.\n    </p>\n\n    <h3 style=\"color: #219653;\">Your Food Details</h3>\n\n\n    <h3 style=\"color: #219653;\">Pickup Details</h3>\n\n    <div style=\"background-color: #f0f9f3; padding: 15px; border-radius: 8px;\">\n\n      \n<h3 style=\"color: #219653;\">Your Food Details</h3>\n\n<p>\n <b>Donor Name:</b>\n  {{ $('Get row(s) in sheet3').item.json.Donor_Name }}<br>\n\n\n  <b>Donated Food Name:</b>\n  {{ $('Get row(s) in sheet3').item.json.Food_Name }}<br>\n\n  <b>Food Category:</b>\n  {{ $('Get row(s) in sheet3').item.json.Food_Category }}<br>\n\n  <b>Available Quantity:</b>\n  {{ $('Get row(s) in sheet3').item.json.Quantity }}\n  {{ $('Get row(s) in sheet3').item.json.Unit }}\n</p>\n\n    </div>\n\n    <h3 style=\"color: #219653;\">Confirm Food Delivery</h3>\n\n    <p>\n      Once you have collected and received the donated food,\n      please complete the delivery confirmation form\n      using the button below.\n    </p>\n\n    <div style=\"text-align: center; margin: 25px 0;\">\n\n      <a href=\"https://agentic-agent.app.n8n.cloud/form-test/e6b1dcd0-312e-4f34-a42e-e2374709473d\"\n         style=\"background-color: #219653;\n         color: white;\n         padding: 13px 25px;\n         text-decoration: none;\n         border-radius: 6px;\n         font-weight: bold;\n         display: inline-block;\">\n         Confirm Food Delivery\n      </a>\n\n    </div>\n\n    <p>\n      Thank you for being part of our food rescue initiative\n      and helping reduce food waste!\n    </p>\n\n    <p>\n      Best Regards,<br>\n      <b>Food Waste and Rescue Agent</b>\n    </p>\n\n  </div>\n</div>\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -288,
+        576
+      ],
+      "id": "e5484d27-0841-4e29-b24b-eee88c196dda",
+      "name": "Send a message8",
+      "webhookId": "a1907b97-bcc5-4751-8ae0-8f648736db9c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "98fN2mu5JhbkbGFs",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w",
+          "mode": "list",
+          "cachedResultName": "Food_Waste_Management",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Donations",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -800,
+        560
+      ],
+      "id": "6cd20cd5-e7dd-4d10-91f2-2e12309eb64b",
+      "name": "Get row(s) in sheet3",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Ozmig4Hpwdx36d0N",
+          "name": "Google Sheets account 25"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w",
+          "mode": "list",
+          "cachedResultName": "Food_Waste_Management",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1003661633,
+          "mode": "list",
+          "cachedResultName": "Requests",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZcKbs6u3-7Jw2WzhEieXJ-GIy3U2UbwMoGXhstYjX7w/edit#gid=1003661633"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Delivery_Status": "Not Received",
+            "Email": "={{ $('On form submission3').item.json['Requestor email'] }}"
+          },
+          "matchingColumns": [
+            "Email"
+          ],
+          "schema": [
+            {
+              "id": "Requester Name",
+              "displayName": "Requester Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Organization Name",
+              "displayName": "Organization Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Food Name",
+              "displayName": "Food Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Food Category",
+              "displayName": "Food Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Quantity Required",
+              "displayName": "Quantity Required",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Unit",
+              "displayName": "Unit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Delivery Address",
+              "displayName": "Delivery Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Required Date",
+              "displayName": "Required Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Contact",
+              "displayName": "Contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "lat",
+              "displayName": "lat",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "lon",
+              "displayName": "lon",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Match_ID",
+              "displayName": "Match_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Delivery_Status",
+              "displayName": "Delivery_Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Delivery_Date",
+              "displayName": "Delivery_Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Delivery_Notes",
+              "displayName": "Delivery_Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -608,
+        1040
+      ],
+      "id": "5681f12b-9cf6-489b-b451-7a87ad494292",
+      "name": "Update row in sheet12",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "xwIsthRKlVCvKvuV",
+          "name": "Google Sheets account 26"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission1": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Update row in sheet3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update row in sheet4",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Update row in sheet5",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update row in sheet6",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Update row in sheet7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet2": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet3": {
+      "main": [
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet4": {
+      "main": [
+        [
+          {
+            "node": "Send a message3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet5": {
+      "main": [
+        [
+          {
+            "node": "Send a message4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet6": {
+      "main": [
+        [
+          {
+            "node": "Send a message5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet7": {
+      "main": [
+        [
+          {
+            "node": "Send a message6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message1": {
+      "main": [
+        []
+      ]
+    },
+    "On form submission2": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission3": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet9",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet8": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get row(s) in sheet3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update row in sheet10",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet9": {
+      "main": [
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet11",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update row in sheet12",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet11": {
+      "main": [
+        []
+      ]
+    },
+    "Get row(s) in sheet2": {
+      "main": [
+        [
+          {
+            "node": "Send a message7",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send a message8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet3": {
+      "main": [
+        [
+          {
+            "node": "Send a message8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet12": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "60928e33-48a6-461b-8634-04fe7e5b8c09",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4cb5b2ec566fa2b228247bdf3e0bf1682723a6db658d17be1534d7d2a16d60be"
+  },
+  "nodeGroups": [],
+  "id": "F7y90viX1FTEw5cn",
+  "tags": []
+}
